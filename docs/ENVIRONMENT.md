@@ -99,10 +99,16 @@ The doctor records two devices in `.course/env.json`:
 
 Override per run with the environment variables `COURSE_DEVICE` and `COURSE_TORCH_DEVICE`.
 
+### Training budget
+
+Some labs train a policy briefly (`dk.train`). Training runs of up to 10 minutes each are part of a lesson and need no approval; the agent asks before anything longer, such as a 1–2 hour walking baseline. A learner can set a lower limit in `LearningProgress/LEARNER.md`. Trained policies are cached in `LearningProgress/_shared/policies/` and lesson `cache/` folders, both ignored by Git; delete them to retrain.
+
+Measured on a 16 GB NVIDIA desktop GPU with 2048 robots: about 2.6 s per training iteration, so about 230 iterations in 10 minutes. A policy trained from scratch for 10 minutes balances but does not yet walk. Evaluating one policy (16 robots, 6 simulated seconds) takes about 15 s, plus about 0.5 s per rendered GIF frame.
+
 Without an NVIDIA GPU:
 
 - Use small settings: 2–4 robot copies and a few simulated seconds. Agents are told to choose such defaults.
-- Modules 00–08 are comfortable. From Module 09 on, lessons that train a policy become short demonstrations. The upstream project can also run training on Hugging Face Jobs (paid; the agent must ask before using it).
+- Modules 00–08 are comfortable. From Module 09 on, lessons that train a policy become short demonstrations: `dk.train` uses 64 robots on the CPU and learns much less per minute, so comparisons that depend on training (such as the example lessons 12.L02, 13.L01 and 13.L02) may show no clear difference. The upstream project can also run training on Hugging Face Jobs (paid; the agent must ask before using it).
 
 ## Rendering
 

@@ -35,7 +35,7 @@ run.lab_dir         # folder containing lab.py
 run.save_json(name, data)
 ```
 
-`lab 08/L01 help` prints the settings and their help text.
+`lab <MM>/<Lnn> help` prints the settings and their help text.
 
 ## Simulation: `duckkit.sim` (imports torch and mjlab; the first run compiles simulation code, 1–3 minutes)
 
@@ -50,7 +50,7 @@ from duckkit.sim import describe_env        # dict: timing, sizes, reward and te
 env.close()
 ```
 
-`Rollout` fields are numpy arrays shaped `[step, env, ...]`: `action`, `reward`, `terminated`, `truncated`, `done`, `episode_step`, `base_height` (m), `tilt_deg`, `reward_terms` (name → per-step contribution; they sum to `reward`), `termination_terms` (name → bool), `time` (s at the end of each step), `frames` and `frame_steps` (images of env 0; empty when rendering is off), `step_dt`, `physics_dt`, `decimation`. `traj.ended_by(step, env)` gives the termination names.
+`Rollout` fields are numpy arrays shaped `[step, env, ...]`: `action`, `reward`, `terminated`, `truncated`, `done`, `episode_step`, `base_height` (m), `base_xy` (m, world frame), `tilt_deg`, `reward_terms` (name → per-step contribution; they sum to `reward`), `termination_terms` (name → bool), `time` (s at the end of each step), `frames` and `frame_steps` (images of env 0; empty when rendering is off), `step_dt`, `physics_dt`, `decimation`. `traj.ended_by(step, env)` gives the termination names.
 
 Auto-reset: signals read after a step that ended an episode already describe the NEW episode for that env.
 
@@ -71,6 +71,45 @@ dk.model_snapshot(xml_path, keyframe=None, qpos=None, width=480, height=360,
 ```
 
 Diagram-only scripts (`flow_diagram`, matplotlib) need no GPU and no renderer, and run in seconds.
+
+## Training and evaluation: `duckkit.policy`
+
+```python
+res = dk.train(out_dir, minutes=5, num_envs=None, seed=0,   # num_envs: 2048 on an NVIDIA GPU, 64 on the CPU
+               configure=None,          # configure(cfg): edit rewards/terminations/randomization on the copy
+               configure_agent=None,    # configure_agent(agent): edit PPO settings
+               start_from=None,         # checkpoint path to fine-tune from
+               iterations=None,         # exact number of PPO updates; minutes stays a wall-clock cap
+               allow_long=False)        # > 10 min only after the learner approves (dk.PREAPPROVED_MINUTES)
+res.checkpoint                          # out_dir/policy.pt (+ policy.json, history.json, budget.json, training.log)
+res.history                             # per iteration: minutes, mean_episode_s, fall_fraction, reward_per_step
+
+ev = dk.evaluate(res.checkpoint,        # or a function env -> policy, e.g. lambda env: dk.zero_policy(env)
+                 seconds=6, num_envs=16, seed=0, forward=0.15, render=True, pushes=False,
+                 test_configure=None,   # test_configure(cfg): change test physics
+                 render_every=4)        # record every 4th step (rendering costs about 0.5 s per frame)
+ev.metrics   # falls_per_robot_min, survived_fraction, first_fall_s, forward_speed_m_s,
+             # commanded_speed_m_s, trunk_height_m, jitter, reward_per_step
+ev.traj      # the Rollout (frames of robot 0 when render=True and rendering works)
+
+dk.shared_policy("base10")              # 10-minute policy, trained once, cached in _shared/policies/base10/
+dk.set_physics(cfg, voltage=None, friction=None, delay_steps=None, pushes=None)
+                                        # each a number or a (lo, hi) range; delay in 5 ms steps
+dk.test_conditions(forward=0.15, pushes=False, extra=None)   # the configure function evaluate uses
+```
+
+Reward weight example: `def configure(cfg): cfg.rewards["action_rate_l2"].weight *= 20`.
+Term names: `describe_env(env)["reward_terms"]`.
+
+## Comparing and exploring
+
+```python
+dk.save_gif(dk.side_by_side([ev_a.traj.frames, ev_b.traj.frames], ["default", "variant"]), run.out / "compare.gif")
+dk.slider_page(run.out / "explore.html", title, slider_label, slider_values, x, {"name": [curve per value]},
+               xlabel, ylabel, note="Drag the slider ...")   # self-contained, opens in any browser
+```
+
+Reading budget check: `lab py LearningProgress/_shared/lesson_stats.py <module>/lessons/<lesson>/LESSON.md` (`--all` checks every card).
 
 ## Launcher
 

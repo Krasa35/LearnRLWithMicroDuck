@@ -1,5 +1,5 @@
 @echo off
-rem Run a lab from Windows through WSL:  .\lab list   .\lab 08/L01   .\lab 08/L01 action_noise=0.3   .\lab doctor
+rem Run a lab from Windows through WSL:  .\lab list   .\lab 00/L01   .\lab 00/L01 noise=0.3   .\lab example 12/L01   .\lab doctor
 setlocal
 set "DISTRO=%COURSE_WSL_DISTRO%"
 if not defined DISTRO if exist "%~dp0.course\wsl-distro.txt" set /p DISTRO=<"%~dp0.course\wsl-distro.txt"

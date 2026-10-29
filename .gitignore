@@ -6,6 +6,10 @@
 # Lab results and other generated run output (reproduce with the lab command)
 results/
 verification/
+cache/
+
+# Trained policies (dk.shared_policy, dk.train): large, and reproducible with one command
+LearningProgress/_shared/policies/
 
 # Python / OS noise
 __pycache__/

@@ -30,14 +30,15 @@ Ask these in **one** message, as a short numbered list. Say they can answer brie
 
 Write the answers to `LearningProgress/LEARNER.md` using [assets/LEARNER_TEMPLATE.md](assets/LEARNER_TEMPLATE.md). Fill the machine section from `.course/env.json`. If they skip, record the defaults and say they can change the file any time.
 
-Adapt everything afterwards to this profile. With less Python or math, plan more, smaller lessons and explain more. With more experience, move faster and offer to skip modules they already know (confirm with one or two concrete questions about what they have built, not a quiz).
+Adapt everything afterwards to this profile. With less Python or math, keep experiments smaller and define more terms in plain words. With more experience, move faster and offer to skip modules they already know (confirm with one or two concrete questions about what they have built, not a quiz).
 
-## 3. How the course works (about 150 words plus the course map)
+## 3. How the course works (≤ 120 words plus the course map)
 
 Show `LearningPlan/figures/course_map.png`. Then say, in the learner's language:
 
-- You teach; they learn by running labs on a simulated MicroDuck robot and changing one thing at a time.
-- Each lesson: a short big-picture explanation → they run a lab → you look at the results together → they change one setting → wrap-up. About 20–40 minutes.
+- You teach; they learn by running experiments on a simulated MicroDuck robot, and sometimes by designing part of one themselves (`your_turn.py`).
+- Each lesson is one 20–40 minute experiment: a short card and one command → they run it → you read the results together and try a tweak → a two-line wrap-up. Depth on request: `math`, `deeper`, `why`, `source`; shorter: `faster`.
+- For a preview of finished lessons: `examples/README.md` (optional).
 - One agent session per lesson. Progress is saved in files, so they can stop any time.
 - They can ask anything at any point, and correct your teaching style: you will adapt.
 - `START_HERE.md` lists what to type in each situation.

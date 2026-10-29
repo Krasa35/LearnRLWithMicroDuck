@@ -16,6 +16,8 @@ Modules:
     duckkit.sim     create an mjlab MicroDuck environment and record a rollout
     duckkit.render  GIFs with captions, static MuJoCo snapshots
     duckkit.viz     consistent plot style and simple labelled block diagrams
+    duckkit.policy  train a policy for a few minutes, load it, evaluate it (falls, speed, jitter)
+    duckkit.explore one-file HTML pages with sliders for instant what-if exploration
 """
 
 from duckkit.setup import (
@@ -35,7 +37,7 @@ configure_runtime()
 
 from duckkit.labkit import lab_config, LabRun  # noqa: E402
 from duckkit.viz import use_style, flow_diagram, save_fig, COLORS  # noqa: E402
-from duckkit.render import save_gif, caption_frames, model_snapshot  # noqa: E402
+from duckkit.render import save_gif, caption_frames, model_snapshot, side_by_side  # noqa: E402
 
 
 def __getattr__(name):
@@ -45,6 +47,15 @@ def __getattr__(name):
         from duckkit import sim
 
         return getattr(sim, name)
+    if name in {"train", "evaluate", "load_policy", "test_conditions", "TrainResult", "Evaluation",
+                "PREAPPROVED_MINUTES", "shared_policy", "set_physics", "default_robots"}:
+        from duckkit import policy
+
+        return getattr(policy, name)
+    if name in {"slider_page"}:
+        from duckkit import explore
+
+        return getattr(explore, name)
     raise AttributeError(name)
 
 

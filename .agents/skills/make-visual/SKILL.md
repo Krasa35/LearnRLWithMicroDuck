@@ -13,12 +13,18 @@ A visual must save the learner reading. If a paragraph describes how something f
 |---|---|---|
 | Where today's topic fits | module map, today highlighted | `dk.flow_diagram(..., highlight=...)` (one per lesson, made by `plan-module`) |
 | A process or algorithm (steps in order) | flow diagram **or** pseudocode | `dk.flow_diagram`; or a `python` code block with plain names and comments |
-| What happens over time inside a step | timeline with labelled blocks | matplotlib boxes on a time axis (see Module 08 `figures/make_figures.py`, `step_timeline.png`) |
+| What happens over time inside a step | timeline with labelled blocks | matplotlib boxes on a time axis (`ax.broken_barh` or rectangles), one row per process |
 | Data layout (buffers, tensors) | labelled grid, rows and columns named | matplotlib rectangles; or a small markdown table with symbolic entries |
 | Robot motion, contact, falling | captioned GIF of the real robot | `dk.rollout(render=True)` → `dk.caption_frames` → `dk.save_gif` |
 | A pose or geometry | still render with labels, or a 2D schematic | `dk.model_snapshot`, then annotate with matplotlib |
 | A measured result | 1–3 panel plot | units on axes, takeaway title, events marked, legend off the data |
 | Comparing settings | overlay or small multiples from saved runs | read `results/*/signals.npz` |
+
+## Comparison and exploration (preferred for results)
+
+- Two or more settings: `dk.side_by_side([...frames], [labels])` into one `compare.gif`, plus a small metric table. One picture should answer "what did the change do?". Without a renderer, the table and a bar or line plot carry it alone.
+- Anything that computes in seconds: `dk.slider_page(...)` writes `explore.html`; the learner drags and sees the effect at once.
+- Training effects: plot `history` (episode length or fall fraction against training minutes) for each variant on one axis.
 
 ## Rules
 

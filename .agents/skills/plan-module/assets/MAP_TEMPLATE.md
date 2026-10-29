@@ -2,30 +2,17 @@
 
 ![Module map](figures/map_L01.png)
 
-**Big question:** <plain words>
+**Big question:** <plain words, one line>
 
-**Why it matters:** <1–2 sentences connecting to the previous module and the course goal>
-
-## The process this module explains
-
-<2–4 sentences walking through the map boxes left to right.>
-
-## What we spend time on
-
-| Rank | Idea | Lesson |
-|---|---|---|
-| Core | <idea> | L01 |
-| Core | <idea> | L02 |
-| Supporting | <idea> | L04 |
-| Reference only | <exact names, dimensions, config values: look up when needed> | — |
-| Deferred | <topic> → TODO.md | — |
+<Two or three sentences: the process in the map, left to right, and why it matters for a robot.>
 
 ## Lessons
 
-| Lesson | Question | Key idea | Lab: run, then change one thing | Status |
-|---|---|---|---|---|
-| L01 | | | | planned |
+| Lesson | Question you answer | What you change | What you see | Time | Status |
+|---|---|---|---|---|---|
+| L01 | | | | ~N min | planned |
+| L02 | | | | ~N min | planned |
 
-## Practical outcome
+**You can do afterwards:** <one sentence, on MicroDuck and on another robot>.
 
-<What the learner can do at the end, on MicroDuck and on another robot.>
+<sub>Planning notes, deferred topics and feasibility checks are in NOTES.md and TODO.md.</sub>

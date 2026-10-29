@@ -44,3 +44,5 @@ End your message with `✅ Progress saved.` and a `▶ Next:` line. After a fini
 
 - Record only what actually happened. A teacher's explanation or a successful command is not learner mastery.
 - Write in plain sentences, not compressed tokens like `p0.5->0.505`.
+- Keep each NOTES.md entry under about 150 words: facts, numbers, paths. The learner never needs to read it.
+- Never paste this record into the chat. Tell the learner only `✅ Progress saved.` and the `▶ Next:` line.

@@ -1,11 +1,11 @@
-"""Make the README's animated figure from real lab data, with no robot rendering.
+"""Make the README's animated figure from real simulation data, with no robot rendering.
 
 Left: a schematic bar that leans by the trunk tilt measured for robot copy 0.
-Right: the measured tilt of all copies over time, drawn as the lab ran.
-The numbers come from `lab 08/L01`; the drawing is a plain matplotlib schematic,
+Right: the measured tilt of all copies over time, drawn as the simulation ran.
+The numbers come from 4 s of the MicroDuck training environment with no policy
+(every joint holds its default pose); the drawing is a plain matplotlib schematic,
 so the image is entirely this repository's own work (MIT).
 
-    lab 08/L01
     lab py docs/images/make_hero.py
 """
 
@@ -17,13 +17,13 @@ import numpy as np
 import duckkit as dk
 
 HERE = Path(__file__).resolve().parent
-DATA = (dk.LEARNING_ROOT / "08-microduck-task-lifecycle" / "lessons" / "L01-one-env-step"
-        / "results" / "default" / "signals.npz")
-if not DATA.exists():
-    raise SystemExit("Run `lab 08/L01` first: this figure is drawn from that lab's results.")
 
-data = np.load(DATA)
-t, tilt, done = data["t"], data["tilt"], data["done"]
+env = dk.make_env(num_envs=4, seed=0)
+try:
+    traj = dk.rollout(env, dk.zero_policy(env), steps=int(round(4.0 / (env.step_dt))))
+finally:
+    env.close()
+t, tilt, done = traj.time, traj.tilt_deg, traj.done
 steps, copies = tilt.shape
 LIMIT = 70.0
 C = dk.COLORS

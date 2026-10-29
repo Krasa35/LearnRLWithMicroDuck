@@ -8,7 +8,7 @@ You open this folder in an AI coding agent (Codex, Claude Code, Gemini CLI, …)
 
 ![Measured trunk tilt of four simulated robot copies: each tips past the fall limit, is reset, and tips again](docs/images/lab_tilt.gif)
 
-*Real data from a Module 08 lab, drawn as a schematic. With no controller reacting to its sensors, every simulated robot tips over within about a second and the training environment resets it. Seeing why is the start of understanding what a learned policy has to do. On your own machine the lab also shows the simulated robot itself.*
+*Real data from the MicroDuck training environment, drawn as a schematic. With no controller reacting to its sensors, every simulated robot tips over within about a second and the training environment resets it. Seeing why is the start of understanding what a learned policy has to do. On your own machine, labs also show the simulated robot itself.*
 
 ## What you will learn
 
@@ -31,31 +31,32 @@ The full curriculum is in [LearningPlan/LEARNING_PLAN.md](LearningPlan/LEARNING_
 
 ## What a lesson looks like
 
-1. **Big picture first.** Every lesson opens with a map of the whole process, with today's part highlighted.
+A lesson is **one experiment of 20–40 minutes**, and you spend most of it doing, not reading. Modules have two or three lessons. The pictures below come from a finished example lesson in [examples/](examples/README.md), which you can read or run as a preview. Your own course starts at Module 00, and the agent builds each lesson for you when you get there.
+
+1. **Start doing in the first minute.** The lesson page is short: a map of where you are, the experiment in a few lines of code, and one command.
 
    ![Module map with today's part highlighted](docs/images/module_map.png)
 
-2. **One key idea, shown with a diagram or pseudocode** instead of a wall of text.
+2. **Design it yourself first** when the topic is a design choice. You edit a small `your_turn.py` (for example, which conditions the robot should practise on), then compare your choice with MicroDuck's and the reasons behind it.
 
-   ![What happens inside one environment step](docs/images/step_timeline.png)
-
-3. **You run the lab.** One command; a few minutes.
-
-   ```
-   lab 08/L01
+   ```python
+   def practice_conditions():
+       return {"delay_steps": (2, 12), "friction": (0.2, 1.2), "voltage": (4.5, 8.2)}
    ```
 
-4. **You look at the result together**, then change one thing and compare:
+3. **See the consequences in behavior.** One run compares several settings: robots side by side, a table and a plot. When a setting acts through learning, the lab trains a policy for a few minutes and tests it.
 
    ```
-   lab 08/L01 action_noise=0.3
+   lab example 12/L02
    ```
 
-   ![Lab output: trunk height, tilt and reward for four robot copies](docs/images/lab_signals.png)
+   ![Falls per robot-minute against command delay, for a policy fine-tuned on one robot and one fine-tuned on a range of robots](docs/images/robustness.png)
 
-5. **Wrap-up:** what it means, and what carries over to other robots. Progress is saved automatically.
+   *Real output of example lesson 12.L02: a policy fine-tuned for 4 minutes on one robot falls more often when commands arrive late (60–80 ms) than the same policy fine-tuned on a range of robots.*
 
-There are no quizzes and no grades. Ask anything at any time. If the teaching style does not suit you, say so: the agent records your feedback and adapts.
+4. **Read the result together, try a tweak, wrap up** in two lines: what it means and what carries over to other robots. Progress is saved automatically.
+
+Derivations, worked numbers and source details are folded away: type `math`, `deeper`, `why` or `source` when you want them, or `faster` for even shorter messages. There are no quizzes and no grades. Ask anything at any time. If the teaching style does not suit you, say so: the agent records your feedback and adapts.
 
 ## Quick start
 
@@ -109,7 +110,7 @@ After the first session, each lesson starts in a new session with `teach-lesson 
 
 - **The agent teaches from files.** [AGENTS.md](AGENTS.md) tells any agent how to teach; `.agents/skills/` holds step-by-step procedures (plan a module, teach a lesson, build a lab, answer a question, save progress). `CLAUDE.md`, `GEMINI.md` and `.claude/skills/` make the same instructions visible to other agents.
 - **The course remembers for you.** `LearningProgress/STATE.md` records where you are, so every session can start fresh. Your profile is in `LearningProgress/LEARNER.md`.
-- **Lessons are prepared for you.** The curriculum is fixed, but the agent writes each lesson page and lab when you reach it, adapted to your background and your machine, and tests the lab before giving it to you. Module 08 ships with five ready-made lessons that set the standard.
+- **Lessons are prepared for you.** The curriculum is fixed, but the agent writes each lesson page and lab when you reach it, adapted to your background and your machine, and tests the lab before giving it to you. Every module is built this way, from Module 00 on; `examples/` holds four finished lessons from Modules 12 and 13 so you can see the format first.
 - **Labs use the real thing.** `duckkit` (in `LearningProgress/_shared/`) wraps the actual MicroDuck training environment, so labs are a few readable lines.
 - **Honest by design.** The agent is told never to invent results and never to claim you understood something you did not show.
 
@@ -121,10 +122,11 @@ More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 README.md  START_HERE.md        for you
 AGENTS.md  CLAUDE.md  GEMINI.md for the agent
 setup.sh / setup.cmd            one-time setup
-lab.sh / lab.cmd                run a lab:  lab 08/L01
+lab.sh / lab.cmd                run a lab:  lab 00/L01  (or a preview: lab example 12/L01)
 .agents/skills/                 the teaching procedures (mirrored in .claude/skills/)
-LearningPlan/                   curriculum, teaching rules, examples of good and bad lessons
+LearningPlan/                   curriculum, teaching rules, writing guide, case studies of failed lessons
 LearningProgress/               your course: state, profile, glossary, one folder per module
+examples/                       four finished example lessons (a preview; not part of your progress)
 docs/                           environment guide, architecture, images, mascot artwork (docs/assets/)
 tools/                          environment check and maintenance scripts
 CREDITS.md                      sources, licenses and acknowledgments

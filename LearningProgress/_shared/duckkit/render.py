@@ -89,3 +89,29 @@ def model_snapshot(
     with mujoco.Renderer(model, height, width) as renderer:
         renderer.update_scene(data, camera=camera)
         return renderer.render().copy()
+
+
+def side_by_side(frame_lists: Sequence[Sequence[np.ndarray]], labels: Sequence[str],
+                 gap: int = 6) -> list[np.ndarray]:
+    """Put several animations next to each other, each with a label bar, for direct comparison.
+
+    Shorter animations hold their last frame. Use with save_gif:
+        dk.save_gif(dk.side_by_side([a.frames, b.frames], ["before", "after"]), path)
+    """
+    lists = [list(f) for f in frame_lists if len(f)]
+    if not lists:
+        return []
+    n = max(len(f) for f in lists)
+    h = max(np.asarray(f[0]).shape[0] for f in lists)
+    out = []
+    for i in range(n):
+        tiles = []
+        for frames, label in zip(lists, labels):
+            frame = np.asarray(frames[min(i, len(frames) - 1)])
+            tile = caption_frames([frame], [label])[0]
+            if tile.shape[0] < h:
+                tile = np.pad(tile, ((0, h - tile.shape[0]), (0, 0), (0, 0)), constant_values=255)
+            tiles.append(tile)
+            tiles.append(np.full((h, gap, 3), 255, dtype=np.uint8))
+        out.append(np.concatenate(tiles[:-1], axis=1))
+    return out

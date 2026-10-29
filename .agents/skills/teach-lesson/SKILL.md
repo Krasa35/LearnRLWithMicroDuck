@@ -1,57 +1,49 @@
 ---
 name: teach-lesson
-description: Prepare and deliver one hands-on lesson of the MicroDuck robotics/RL course - lesson page with diagrams, a tested lab the learner runs, and short chat turns. Use when the learner says "continue", "next lesson", or asks to learn a course topic.
+description: Prepare and deliver one hands-on lesson of the MicroDuck robotics/RL course - a short lesson card, a tested lab the learner runs and tweaks (often with a few minutes of training), and three short chat turns. Use when the learner says "continue", "next lesson", or asks to learn a course topic.
 ---
 
 # Teach one lesson
 
-A lesson answers **one question** with **one key idea**, shown with pictures and a lab the learner runs. Follow `LearningPlan/TEACHING_RULES.md`.
+A lesson is **one experiment** (20–40 minutes of doing) that teaches 2–4 related ideas. The learner should spend most of the time running, tweaking and watching, and little time reading. Rules: `LearningPlan/TEACHING_RULES.md`. Style: `LearningPlan/WRITING_GUIDE.md`.
 
-## 1. Prepare (before saying anything to the learner)
+## 1. Prepare (before saying anything)
 
-0. Read `LearningProgress/STATE.md`. If the course has not started, use `start-course` instead. Read `LEARNER.md` (background, language) and `.course/env.json` (launcher, `device`, `mujoco_gl`): they decide how deep to go, which command form to give, and how big the lab can be.
-1. Read the module's `MAP.md`. If `STATE.md` says a lesson is in progress, check that lesson's `results/` folders. Folders newer than the last `NOTES.md` entry mean the learner ran labs that were not recorded. Ask in one line whether that lesson is finished; if it is, record it with `session-handoff` before starting the next lesson. If there is no `MAP.md`, the module has not been planned: use `plan-module` first. It creates `MAP.md`, `NOTES.md`, `TODO.md`, `figures/` and `lessons/`.
-   **If the lesson already has a `LESSON.md` and `lab.py`** (pre-built, or prepared in an earlier session): do not rewrite it. Run its lab on this machine, compare the page's numbers and claims with the output, fix differences, adapt wording to the learner's profile if needed, run `review-lesson`, then go to section 2.
-2. Write down:
-   - **Question:** what the learner will be able to answer.
-   - **Key idea:** one sentence.
-   - **Left out:** what you deliberately skip (add to `TODO.md`).
-3. Check the facts you will teach against the MicroDuck checkouts and the installed libraries (`lab py tools/where.py mjlab` prints all their paths), read-only. Quote at most the few lines a lesson needs, with the file path; never copy upstream files into this repository. Note file and line for `NOTES.md`.
-4. Build or update the lab with `build-lab`, then **run it** and look at every output image. Fix anything confusing. Size it for this machine: small defaults on `cpu`, and a result that still makes sense without GIFs when `mujoco_gl` is `null`.
-5. Make the concept visual(s) with `make-visual`: at least the module map with today's part highlighted, plus one "how it works" diagram or pseudocode.
-6. Write `lessons/<Lxx-name>/LESSON.md` from [assets/LESSON_TEMPLATE.md](assets/LESSON_TEMPLATE.md).
-7. Run the `review-lesson` checklist on the page and fix what fails.
+0. Read `LearningProgress/STATE.md`. If the course has not started, use `start-course` instead. Read `LEARNER.md` (level, language, any compute limits) and `.course/env.json` (`launcher`, `device`, `torch_device`, `mujoco_gl`).
+1. Read the module's `MAP.md`. No `MAP.md` → use `plan-module` first. If `STATE.md` says a lesson is in progress and its `results/` folders are newer than the last `NOTES.md` entry, ask in one line whether it is finished. If it is, record it with `session-handoff`. If this lesson's `LESSON.md` and `lab.py` already exist (prepared in an earlier session but not delivered), re-run the lab, check the card against the output, and go to section 2.
+2. Write in `NOTES.md` (not to the learner): the experiment's question, the 2–4 ideas it teaches, and what you leave out.
+3. Design the experiment so a **change shows its consequence in behavior** (rule 4). If the topic is a design choice, include `your_turn.py` (rule 5). Build it with `build-lab`. Check facts against the MicroDuck checkouts and installed libraries (`lab py tools/where.py mjlab`), read-only.
+4. **Run it** and look at every output. Size it for this machine: small and evaluation-focused on `cpu`; a result that still makes sense without GIFs when `mujoco_gl` is `null`.
+5. Write `lessons/Lnn-name/LESSON.md` from [assets/LESSON_TEMPLATE.md](assets/LESSON_TEMPLATE.md). Prose ≤ 200 words; derivations and source details go in the folded block.
+6. Run `lab py LearningProgress/_shared/lesson_stats.py <module>/lessons/<lesson>/LESSON.md`, then the `review-lesson` checklist. Fix until both pass.
 
-## 2. Deliver in short turns (each under about 300 words plus one picture)
+## 2. Deliver: three short turns (≤ 120 words each, one picture or code block)
 
-Write in the learner's language. `<launcher>` below is the `launcher` value from `.course/env.json` (`./lab.sh` or `.\lab`). Write skill names the way the learner's agent expects them (`$name` in Codex, `/name` in Claude Code, plain elsewhere).
+Write in the learner's language. `<launcher>` is `launcher` from `.course/env.json` (`./lab.sh` or `.\lab`). Write skill names the way the learner's agent expects (`$name` in Codex, `/name` in Claude Code, plain elsewhere).
 
-**Turn 1: big picture and run.** Show the module map image. Then: the question; the whole process in 2–4 sentences, with where today fits; the key idea; the "how it works" picture or pseudocode; the lab command and what to look at. End with:
-`▶ Next: in a terminal in the course folder, run <launcher> <MM>/<Lxx>, then reply "I ran it" with anything you noticed (or reply "run it for me").`
+**Turn 1. Start doing.** Module map image + one sentence of context + the experiment in one or two lines of code + the command and how long it takes + what to watch.
+`▶ Next: run <launcher> <MM>/L<nn> (about N min), then reply "I ran it" (or "run it for me").`
 
-**Turn 2: read the results together.** After the learner runs it, or asks you to run it:
-- show the GIF or plot;
-- say where to look first;
-- connect what is visible to the physical event and to the key idea;
-- offer 1–2 "change one thing" commands, each with what to watch.
+**Turn 2. Read the result together.** Show their result (side-by-side GIF or comparison table). Two or three sentences: what it shows and why. Offer 1–2 tweaks, each with what to watch, including an edit to `your_turn.py` when the lab has one.
+`▶ Next: try <tweak> and reply "I ran <tweak>", or reply "wrap up".`
 
-End with: `▶ Next: run <launcher> <MM>/<Lxx> <key>=<value> and reply "I ran <key>=<value>", or reply "wrap up" to finish the lesson.`
-
-**Turn 3: meaning and transfer.** What the result means and what it does not show (one line). 2–3 transfer bullets. The next lesson's question in one line. Then record progress (section 3) and end with:
+**Turn 3. Wrap up.** Two-bullet takeaway, one line on what transfers to other robots, then record progress (section 3).
 `✅ Progress saved. ▶ Next: close this session, start a new one in this folder, and type teach-lesson continue.`
-If this was the module's last lesson, say that the next session will start the next module with its overview.
 
-If the learner asks a question at any point, answer that question only, with a picture when useful. Do not advance until they ask. End with `▶ Next:` restating where the lesson stands, for example: `▶ Next: ask another question, or reply "continue" to read the results.`
+Between turns:
+- **Questions:** answer only the question, at the same brevity. Then `▶ Next:` restating where the lesson stands.
+- **`math` / `deeper` / `why` / `source`:** expand fully on that point (use `explain-math`), then return.
+- **`faster`:** shorter turns from now on; merge turns 2 and 3.
+- **`run it for me`**, or "continue" without having run it: run the lab and show the result.
 
-If the learner simply says "continue" without running the lab, run it yourself and show the results. Their time is the constraint, not the rule.
+Do not repeat the card in chat, recap earlier turns, or report verification or status. That goes in `NOTES.md`.
 
-## 3. Finish (in the same turn as turn 3; do not wait to be asked)
+## 3. Finish (in the same turn as turn 3)
 
-Run `session-handoff` as part of delivering turn 3. Mark the lesson delivered in `MAP.md`, and set `STATE.md`'s next action to the next lesson. A lesson that is not recorded will be repeated by the next session.
-
-If the learner instead says the lesson is finished, or asks for the next lesson, before turn 3: record what actually happened with `session-handoff` first, then continue.
+Use `session-handoff`: mark the lesson done in `MAP.md`, and set `STATE.md`'s next action to the next lesson. A lesson that is not recorded gets repeated.
 
 ## References
 
-- `LearningProgress/08-microduck-task-lifecycle/lessons/L01-one-env-step/` is a complete, tested example: page, lab and figures. Match its density and tone.
-- `LearningPlan/examples/` holds real failed and repaired lessons from this course. Read the one matching your lesson type before writing.
+- `LearningPlan/WRITING_GUIDE.md`: before → after rewrites; card and turn shapes.
+- `examples/`: four finished lessons (Modules 12 and 13) in this format, with measured timings. Use them as format references; never copy them in as the learner's lessons or count them as progress.
+- `LearningPlan/examples/`: past failures (scattered lessons, unintroduced methods, results as text).

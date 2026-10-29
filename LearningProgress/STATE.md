@@ -20,7 +20,7 @@ Read this first in every session. Keep it short: history belongs in module `NOTE
 | 05 | Tabular RL: returns, value, Q-learning | not started | |
 | 06 | Neural policies and policy gradients | not started | |
 | 07 | Advantage estimation and PPO | not started | |
-| 08 | How a simulator becomes an RL environment | not started | 5 lessons with labs are pre-built: `08-microduck-task-lifecycle/MAP.md` |
+| 08 | How a simulator becomes an RL environment | not started | |
 | 09 | Walking baseline and evaluation | not started | |
 | 10 | Reward design and reward exploitation | not started | |
 | 11 | A new task and a curriculum | not started | |

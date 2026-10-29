@@ -117,6 +117,7 @@ class Rollout:
     obs_shapes: dict[str, tuple]
     frames: list[np.ndarray] = field(default_factory=list)
     frame_steps: list[int] = field(default_factory=list)
+    base_xy: np.ndarray | None = None  # [T, N, 2] trunk position on the ground plane (m), read after the step
 
     @property
     def time(self) -> np.ndarray:
@@ -150,7 +151,7 @@ def rollout(env: ManagerBasedRlEnv, policy: Policy, steps: int, render_every: in
     obs = env.observation_manager.compute()
     obs_shapes = {k: tuple(v.shape) for k, v in obs.items() if hasattr(v, "shape")}
     rec: dict[str, list] = {k: [] for k in
-                            ("action", "reward", "terminated", "truncated", "episode_step", "height", "tilt")}
+                            ("action", "reward", "terminated", "truncated", "episode_step", "height", "tilt", "xy")}
     rterms = {name: [] for name in rm.active_terms}
     tterms = {name: [] for name in tm.active_terms}
     frames, frame_steps = [], []
@@ -168,6 +169,7 @@ def rollout(env: ManagerBasedRlEnv, policy: Policy, steps: int, render_every: in
         rec["truncated"].append(truncated.detach().cpu().numpy().copy())
         rec["episode_step"].append(env.episode_length_buf.detach().cpu().numpy().copy())
         rec["height"].append(robot.data.root_link_pos_w[:, 2].detach().cpu().numpy().copy())
+        rec["xy"].append(robot.data.root_link_pos_w[:, :2].detach().cpu().numpy().copy())
         gz = robot.data.projected_gravity_b[:, 2].detach().clamp(-1.0, 1.0)
         rec["tilt"].append(torch.rad2deg(torch.arccos(-gz)).cpu().numpy().copy())
         for idx, name in enumerate(rm.active_terms):
@@ -195,6 +197,7 @@ def rollout(env: ManagerBasedRlEnv, policy: Policy, steps: int, render_every: in
         obs_shapes=obs_shapes,
         frames=frames,
         frame_steps=frame_steps,
+        base_xy=stack(rec["xy"]),
     )
 
 

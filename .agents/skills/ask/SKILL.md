@@ -19,7 +19,7 @@ The learner wants an answer, not a lesson. Do not advance the course and do not 
 - **Show it** when a picture beats words: reuse an existing figure or GIF, or draw a quick diagram, table or pseudocode. Follow `TEACHING_RULES.md` (plain words, terms explained, symbols before numbers).
 - **If running something answers it best**, use a small `duckkit` script. Save it with its outputs in `LearningProgress/<module>/questions/<YYYY-MM-DD>-<short-topic>/`, run it, show the result, and give the rerun command. Keep it to a few minutes.
 - If you find that an earlier lesson page was wrong or unclear, say so plainly, fix the page, and note the fix.
-- Keep it under about 300 words plus one picture unless the learner asks for depth.
+- Keep it under about 120 words plus one picture or code block unless the learner asks for depth (`math`, `deeper`, `why`, `source`).
 - End with `▶ Next:`, for example: `ask a follow-up, or start a new session and type teach-lesson continue to resume the course at <lesson>.`
 
 ## Record

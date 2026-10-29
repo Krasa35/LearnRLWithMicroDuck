@@ -10,4 +10,4 @@ Read the one that matches what you are about to do. They teach the style faster 
 | [name_before_introduction.md](name_before_introduction.md) | Opening with a component of a method that was never introduced, and the whole-cycle version that fixed it | the first lesson of any new method |
 | [results_as_text.md](results_as_text.md) | Results shown as a number table without the physical picture, and the visual redo | presenting any run or calculation result |
 
-Positive full-format reference: `LearningProgress/08-microduck-task-lifecycle/lessons/L01-one-env-step/LESSON.md` (the format every lesson should follow).
+Positive references: the finished lessons in `examples/` (repository root), the format every lesson should follow. Before and after rewrites: `../WRITING_GUIDE.md`.

@@ -32,18 +32,19 @@ The names are the same everywhere; only the prefix differs. If your agent does n
  new agent session ──► teach-lesson continue
                             │
                             ▼
-   Turn 1  big picture + key idea + lab command
-                            │   you run:  lab 08/L02
+   Turn 1  module map + the experiment + lab command
+                            │   you run:  lab 10/L02   (or edit your_turn.py first)
                             ▼
-   Turn 2  read your results together + "change one thing"
-                            │   you run:  lab 08/L02 something=value
+   Turn 2  read your results together + one or two tweaks
+                            │   you run:  lab 10/L02 weight=0.5
                             ▼
-   Turn 3  what it means + what transfers   (the agent saves progress itself)
+   Turn 3  two-line takeaway + what transfers   (the agent saves progress itself)
                             │
                             ▼
                 close the session; next lesson = new session
 ```
 
+- A lesson is one experiment of 20–40 minutes. Its page (`LESSON.md`) is short; details are folded, or ask for them. For a preview of finished lessons, see `examples/README.md`.
 - Use **one new session per lesson**, opened in the course folder. That keeps the agent focused and its memory fresh.
 - Ask questions any time. The agent answers that question and does not move on until you say so.
 - No quizzes and no grades. If you are short on time, say "run it for me".
@@ -58,7 +59,7 @@ Write the skill name with your agent's prefix (`$` in Codex, `/` in Claude Code,
 | Set up, move or repair the environment | `setup-environment` |
 | You ran the lab and want to discuss it | `I ran it` (add what you noticed or found odd) |
 | You want the agent to run the lab for you | `run it for me` |
-| You tried a different setting | `I ran action_noise=0.3` (use the setting you changed) |
+| You tried a different setting | `I ran noise=0.3` (use the setting you changed) |
 | Finish the current lesson | `wrap up` |
 | Something in **the current lesson** is unclear | just ask in the same session |
 | A question about **anything else** (an earlier module, a term, a result, how MicroDuck works) | new session: `ask <your question>` |
@@ -70,22 +71,27 @@ Write the skill name with your agent's prefix (`$` in Codex, `/` in Claude Code,
 | Turn your logged corrections into permanent rules (every few weeks) | `consolidate-rules` |
 | A lesson message feels confusing or too long | `review-lesson redo the last message` |
 | Change your profile or teaching language | edit `LearningProgress/LEARNER.md`, or tell the agent |
+| You want it shorter from now on | `faster` |
+| You want the math, the full derivation, or the reasoning behind a design | `math`, `deeper`, or `why` |
+| You want the source code behind a claim | `source` |
+| You want to skip a lesson | `skip` |
 
 ## Running labs
 
 `lab` below means `./lab.sh` on Linux and macOS, and `.\lab` on Windows. Run it in a terminal in the course folder.
 
 ```
-lab list                     # all available labs
-lab 08/L01                   # run a lab with default settings
-lab 08/L01 help              # settings you can change
-lab 08/L01 action_noise=0.3  # change one thing (kept as a separate result)
+lab list                     # your labs, plus the example labs
+lab 03/L01                   # run a lab with default settings
+lab 03/L01 help              # settings you can change
+lab 03/L01 noise=0.3         # change one thing (kept as a separate result)
+lab example 12/L01           # preview a finished example lesson from examples/
 lab doctor                   # check the environment
 ```
 
-Results are saved in `LearningProgress/<module>/lessons/<lesson>/results/<settings>/`. `results/compare.png` puts every setting you tried side by side. Open the `.gif` and `.png` files in your editor or an image viewer. The lesson page `LESSON.md` is in the same lesson folder; open it with your editor's Markdown preview.
+Results are saved in `LearningProgress/<module>/lessons/<lesson>/results/<settings>/`. Most labs compare several settings in one run: `compare.gif` shows the robots side by side, a table and a plot give the numbers, and some labs write `explore.html`, a page with a slider you open in a browser. Labs with a `your_turn.py` file ask you to write part of the design yourself. Open the `.gif` and `.png` files in your editor or an image viewer. The lesson page `LESSON.md` is in the same lesson folder; open it with your editor's Markdown preview.
 
-The first simulation run takes a few minutes (simulation code compiles); later runs are faster.
+The first simulation run takes a few minutes (simulation code compiles); later runs are faster. Some labs train a policy for a few minutes; training up to 10 minutes per run is part of the lesson, and the agent asks before anything longer.
 
 ## When something goes wrong
 

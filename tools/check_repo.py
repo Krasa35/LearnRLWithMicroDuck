@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import sync_skills  # noqa: E402
 
-SKIP_DIRS = {".git", "external", ".course", ".venv", "results", "verification", "__pycache__", "node_modules"}
+SKIP_DIRS = {".git", "external", ".course", ".venv", "results", "verification", "cache", "policies", "__pycache__", "node_modules"}  # .gitignore
 TEXT_SUFFIXES = {".md", ".py", ".sh", ".cmd", ".env", ".json", ".yml", ".yaml", ".toml", ".txt"}
 PERSONAL = [
     (re.compile(r"/home/[a-z0-9_]+/", re.I), "absolute home path"),
@@ -124,9 +124,15 @@ def check_release() -> None:
     state = (ROOT / "LearningProgress" / "STATE.md").read_text(encoding="utf-8")
     if "not started" not in state:
         problems.append("LearningProgress/STATE.md: a release must ship with the course not started")
-    for path in (ROOT / "LearningProgress").rglob("results"):
-        if path.is_dir() and any(path.iterdir()):
-            problems.append(f"{path.relative_to(ROOT).as_posix()}: lab results present (delete before release)")
+    for module in sorted((ROOT / "LearningProgress").glob("[0-9][0-9]-*")):
+        extra = [p for p in module.iterdir() if p.name != ".gitkeep"]
+        if extra:
+            problems.append(f"{module.relative_to(ROOT).as_posix()}: a release ships module folders empty, so every "
+                            "learner starts fresh; put finished lessons in examples/")
+    for base in ("LearningProgress", "examples"):
+        for path in (ROOT / base).rglob("results"):
+            if path.is_dir() and any(path.iterdir()):
+                problems.append(f"{path.relative_to(ROOT).as_posix()}: lab results present (delete before release)")
 
 
 def main() -> int:

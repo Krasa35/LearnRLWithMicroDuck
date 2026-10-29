@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Run a lesson's lab, or any course script, with the course Python environment.
 #
-#   ./lab.sh list                     show all labs
-#   ./lab.sh 08/L01                   run Module 08, lesson L01 with default settings
-#   ./lab.sh 08/L01 help              list the settings this lab lets you change
-#   ./lab.sh 08/L01 action_noise=0.3  change one setting (results are kept per setting)
+#   ./lab.sh list                     show your labs and the example labs
+#   ./lab.sh 00/L01                   run Module 00, lesson L01 with default settings
+#   ./lab.sh 00/L01 help              list the settings this lab lets you change
+#   ./lab.sh 00/L01 noise=0.3         change one setting (results are kept per setting)
+#   ./lab.sh example 12/L01           run an example lesson from examples/ (a preview)
 #   ./lab.sh py <script.py> [args]    run any script with duckkit available
 #   ./lab.sh doctor [--full]          check the environment
 #
@@ -40,6 +41,12 @@ case "$cmd" in
       found=1
     done
     [[ $found -eq 1 ]] || echo "  (none yet: the teaching agent creates labs as lessons are prepared)"
+    echo "Example labs, a preview of the lesson format (run with: lab example <module>/<lesson>):"
+    for f in "$ROOT"/examples/[0-9][0-9]-*/lessons/L*/lab.py; do
+      [[ -e "$f" ]] || continue
+      d=$(dirname "$f"); m=$(basename "$(dirname "$(dirname "$d")")"); l=$(basename "$d")
+      echo "  ${m%%-*}/${l%%-*}   $m / $l"
+    done
     ;;
   doctor)
     shift
@@ -54,9 +61,13 @@ case "$cmd" in
     exec "$COURSE_PYTHON" -B "$script" "$@"
     ;;
   -h|--help|help)
-    sed -n '2,11p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
     ;;
-  */*)
+  example|*/*)
+    if [[ "$cmd" == example ]]; then
+      shift; MODULES="$ROOT/examples"; cmd="${1:-}"
+      [[ "$cmd" == */* ]] || { echo "usage: lab example <module>/<lesson>, for example: lab example 12/L01" >&2; exit 1; }
+    fi
     module="${cmd%%/*}"; lesson="${cmd#*/}"; shift
     matches=( "$MODULES"/"$module"-*/lessons/"$lesson"*/lab.py )
     if [[ ! -e "${matches[0]}" ]]; then

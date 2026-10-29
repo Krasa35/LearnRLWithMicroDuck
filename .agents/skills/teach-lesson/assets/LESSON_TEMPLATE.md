@@ -1,66 +1,25 @@
-# <Module>.<Lxx> — <Question as a short phrase>
+# <MM>.L<nn> <The experiment's question, as a short question>
 
-![Module map, today highlighted](../../figures/map_<Lxx>.png)
+![Module map](../../figures/map_L<nn>.png)
 
-## The question
-
-<1–2 sentences: the concrete problem. Use a robot situation, not a definition.>
-
-## The big picture
-
-<2–4 sentences: how the whole process works from input to result, where today's part sits, and what it changes downstream. Refer to the map.>
-
-> **Key idea:** <one sentence>
-
-## How it works
-
-<ONE concept diagram, pseudocode block or table that shows the mechanism. 2–5 sentences around it. Introduce each new term in one plain sentence: what it is and why we need it.>
+<ONE sentence: where this sits in the map and what you will find out.>
 
 ```python
-# pseudocode only if it is clearer than the diagram
+# The experiment in 5-15 readable lines: what the lab does, or the function you will edit.
 ```
 
-<details><summary>Optional: the math / source details</summary>
+🔧 **Run:** `lab <MM>/L<nn>` (about <N> min). **Watch:** <one concrete thing in compare.gif / table>.
 
-<Symbolic formula → symbol table → substitution → steps. Source file:line references.>
+**Try:**
+- `lab <MM>/L<nn> <knob>=<value>` → <what to look for>
+- Edit `your_turn.py`: <the design change to try> → <what to look for>
+
+**Takeaway:** <one or two sentences: the 2-4 ideas, said plainly>.
+
+<details><summary>math · why it is designed this way · source</summary>
+
+<Depth on demand: derivation with symbols table, worked numbers, MicroDuck design rationale, source files, caveats.>
 
 </details>
 
-## Run it
-
-```
-lab <MM>/<Lxx>
-```
-
-You will get:
-- `results/default/<file>`: <what it shows; where to look first>
-- ...
-
-<Embed the most important expected picture only if it is a concept picture. Results come from the learner's own run.>
-
-## Change one thing
-
-| Try | Command | Watch for |
-|---|---|---|
-| <change> | `lab <MM>/<Lxx> key=value` | <what will differ and why it matters> |
-
-`results/compare.png` puts your runs side by side.
-
-## What it means
-
-<2–4 sentences tying the evidence to the key idea. One line on what this does NOT show.>
-
-## Transfers to other robots
-
-- <what carries over>
-- <what you would have to check again>
-
-## Sources
-
-<Papers, books, documentation pages and upstream source files this lesson relies on, with links or file paths. Omit only if there are none.>
-
-## New terms
-
-<term — one-line plain definition (also added to GLOSSARY.md)>
-
-Next: <next lesson's question in one line>
+<sub>Sources: <papers / docs / upstream files, one line>. New terms: <term — plain definition>; added to GLOSSARY.md. `lab` = `./lab.sh`, or `.\lab` on Windows.</sub>

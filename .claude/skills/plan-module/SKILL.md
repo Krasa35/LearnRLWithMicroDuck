@@ -1,30 +1,27 @@
 ---
 name: plan-module
-description: Start a new module of the MicroDuck robotics/RL course - big-picture map diagram, ranked core ideas, and a short lesson list with a hands-on lab per lesson. Use before the first lesson of any module or when a module's scope changes.
+description: Start a new module of the MicroDuck robotics/RL course - a big-picture map and 2-3 experiment-sized lessons, each one a hands-on lab where a change shows its effect on robot behavior. Use before the first lesson of any module or when a module's scope changes.
 ---
 
 # Plan a module
 
-The output is `LearningProgress/<module>/MAP.md` plus map figures, and a short overview message to the learner. Use [assets/MAP_TEMPLATE.md](assets/MAP_TEMPLATE.md).
+Output: `LearningProgress/<module>/MAP.md` (from [assets/MAP_TEMPLATE.md](assets/MAP_TEMPLATE.md)), map figures, and a short overview message.
 
 ## Steps
 
-0. **Create the module's standard files.** From the repository root, run `lab py .agents/skills/plan-module/scripts/scaffold_module.py <NN>`. It creates `MAP.md` (template), `NOTES.md`, `TODO.md`, `figures/` and `lessons/` and never overwrites existing files. Then fill in `MAP.md` with the steps below.
-1. If the module already has a filled-in `MAP.md` (Module 08 ships pre-built), do not redo it: check it against the learner's machine and profile, then go to the last step and present it.
-   Otherwise read the module's entry in `LearningPlan/LEARNING_PLAN.md`, its `TODO.md`/`NOTES.md` if present, and the previous module's open items in `STATE.md`.
-2. Write the module's **big question** in plain words.
-3. Draw the **big-picture process** as 4–6 boxes: the system or algorithm this module explains, from input to result. Every lesson must be a part of this picture. If a planned topic does not fit, it is probably a detour.
-4. **Rank** the content:
-   - **Core** (most of the time): 2–4 ideas the learner must be able to use;
-   - **Supporting** (brief, one lesson or less);
-   - **Reference only** (look up when needed: exact dimensions, names, config values);
-   - **Deferred** (into `TODO.md`).
-5. Plan **3–6 lessons**. Each gets one question, one key idea, which box(es) of the map it zooms into, and a lab: what the learner runs and the one thing they change. Prefer labs on the real MicroDuck model or environment through `duckkit`, in the early modules too. Size them for the learner's machine (`.course/env.json`): on `cpu`, plan small simulations and treat training as a short demonstration.
-6. Generate one map figure per lesson with that lesson's boxes highlighted. Use `duckkit.flow_diagram` and keep the generating script in `<module>/figures/`.
-7. Check that each lab idea is feasible: the API exists, it runs in a few minutes, and the output is visible.
-8. If the course stage changed, update the whole-course map: run `lab py LearningPlan/figures/make_course_map.py <stage index 0-5>`.
-9. Send the learner the course map (`LearningPlan/figures/course_map.png`), the module map image, the big question, and the numbered lesson list, about 200 words in total. Start lesson 1 only if they ask. End with: `▶ Next: reply "start L01" to begin the first lesson, or ask about the plan.`
+0. From the repository root, run `lab py .agents/skills/plan-module/scripts/scaffold_module.py <NN>`. It creates `MAP.md`, `NOTES.md`, `TODO.md`, `figures/` and `lessons/`, and never overwrites existing files.
+1. Read the module's entry in `LearningPlan/LEARNING_PLAN.md`, the open items in `STATE.md`, and the previous module's `TODO.md`. Every module, including 12 and 13, is planned fresh for this learner; `examples/` shows finished lessons in the target format, as references only.
+2. **Big question** in plain words, and the **process** as 4–6 boxes for a map figure (`dk.flow_diagram`; keep the script in `figures/`).
+3. **Pick the 2–3 experiments** that teach the module. For each one:
+   - one question the learner answers by running it;
+   - the 2–4 ideas it teaches (small ideas become bullets inside a lesson, never lessons of their own);
+   - **what the learner changes and what behavior changes as a result** (robot GIFs side by side and a metric table, not just a printed value);
+   - whether it trains (≤ 10 min per run is pre-approved) and whether it has a `your_turn.py` design task;
+   - its rough runtime **on this machine** (`.course/env.json`: on `cpu`, prefer evaluation over training).
+   If you cannot name a visible behavior change, the experiment is not ready.
+4. **Build track** (Modules 10 on): where the module is about designing a component, one lesson has the learner build their own version first and then compare it with MicroDuck's design and the reasons behind it.
+5. Check feasibility: APIs exist, the run fits the budget, and the effect is large enough to see. If unsure, run a quick pilot.
+6. If the course stage changed: `lab py LearningPlan/figures/make_course_map.py <stage 0-5>`.
+7. Send the overview (≤ 120 words): the module map image, the big question in one line, and a table with one row per lesson (question · what you'll change · what you'll see). End with `▶ Next: reply "start" to begin L01.`
 
-## Reference
-
-`LearningProgress/08-microduck-task-lifecycle/MAP.md` and `figures/make_figures.py`.
+Put the planning detail (ranking, deferred topics, feasibility notes) in `NOTES.md`, not in the overview.

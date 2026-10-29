@@ -9,7 +9,7 @@ A lab declares its adjustable settings once:
 
 The learner changes a setting from the command line without editing code:
 
-    lab 08/L01 noise=0.3
+    lab 00/L01 noise=0.3
 
 Each distinct setting combination gets its own result folder, so earlier runs
 stay available for side-by-side comparison:

@@ -45,7 +45,7 @@ Installed by setup into a private Python environment, from the versions locked b
 | [NumPy](https://numpy.org/), [SciPy](https://scipy.org/), [Matplotlib](https://matplotlib.org/), [Pillow](https://python-pillow.org/), [imageio](https://imageio.readthedocs.io/) | their communities | BSD-style / Matplotlib license / MIT-CMU / BSD-2-Clause | Numerics, plots, images and GIFs in labs |
 | [uv](https://docs.astral.sh/uv/) | Astral | Apache-2.0 or MIT | Creates the Python environment |
 
-Lesson pages in `LearningProgress/08-microduck-task-lifecycle/` describe how mjlab's environment step, termination, reward and observation managers work, with file and line references to mjlab 1.3.0 and to `microduck_rl`, and pseudocode simplified from those functions. That is commentary on Apache-2.0 code for teaching; the code itself is theirs.
+Lesson pages, including the example lessons in `examples/` and those the agent writes for a learner, describe how mjlab and `microduck_rl` work, with file references, short quotes and pseudocode simplified from their functions. That is commentary on Apache-2.0 code for teaching; the code itself is theirs and is never copied into this repository.
 
 ## Ideas and methods taught
 

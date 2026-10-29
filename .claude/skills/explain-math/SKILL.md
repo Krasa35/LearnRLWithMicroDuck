@@ -18,9 +18,9 @@ The learner is strong at math but new to robotics and RL. Their difficulty is no
 
 For a large computation, work one small complete case and say it is a small case. Do not replace a worked step with "the code computes it".
 
-## Keep it light on the page
+## When to use this skill
 
-The main lesson path needs only steps 1–3 and the final meaning. Put steps 4–5 in a `<details>` block unless the arithmetic *is* the lesson. Never cut steps inside the block.
+Depth is on demand (TEACHING_RULES rule 6). In the main lesson path, show only the code or a one-line formula and its meaning. Use the full order above when the learner asks `math`, `deeper` or `why`, or inside a lesson card's folded `<details>` block. Never cut steps inside those.
 
 ## Special protocols (read when relevant)
 

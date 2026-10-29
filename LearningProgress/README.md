@@ -18,13 +18,14 @@ LearningProgress/
     TODO.md           parked side topics and unfinished work
     figures/          concept diagrams and the script that makes them
     lessons/Lxx-name/
-      LESSON.md       the lesson page: map, key idea, diagram, lab, what it means
-      lab.py          the hands-on lab (run it, change one setting, compare)
+      LESSON.md       the lesson card: map, the experiment, run command, takeaway
+      lab.py          the hands-on lab: compares settings in one run
+      your_turn.py    (some lessons) the part you design yourself
       results/<settings>/   created when you run the lab, one folder per setting (not in Git)
     questions/        small demos made to answer your questions (created when needed)
 ```
 
-Module folders start empty. The agent fills each one when you reach it, starting with `MAP.md`. Module 08 ships with five ready-made lessons as the reference for format and depth.
+Module folders start empty. The agent fills each one when you reach it, starting with `MAP.md`. Finished example lessons, for a preview of the format, are in `examples/` at the repository root; they are not part of your progress.
 
 ## Running a lab
 
@@ -32,9 +33,9 @@ From the course folder (`lab` = `./lab.sh`, or `.\lab` on Windows):
 
 ```
 lab list                       # all labs
-lab 08/L01                     # default settings
-lab 08/L01 help                # settings you can change
-lab 08/L01 action_noise=0.3    # change one thing; results are kept separately
+lab 03/L01                     # default settings
+lab 03/L01 help                # settings you can change
+lab 03/L01 noise=0.3           # change one thing; results are kept separately
 ```
 
 ## Recording rules (for the agent)

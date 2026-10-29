@@ -32,13 +32,13 @@ agent reads STATE.md, LEARNER.md, TEACHING_RULES.md, .course/env.json
 module has no MAP.md? ── yes ─► plan-module: scaffold files, draw the module map, list lessons
         │ no
         ▼
-teach-lesson (prepare): check facts in the MicroDuck checkouts → build-lab → make-visual
-                        → write LESSON.md → review-lesson checklist
+teach-lesson (prepare): design one experiment → build-lab (lab.py, your_turn.py) → run it
+                        → write LESSON.md (≤ 200 words) → lesson_stats.py + review-lesson
         │
         ▼
-teach-lesson (deliver): turn 1 big picture + lab command
-                        turn 2 read the learner's results, "change one thing"
-                        turn 3 meaning + transfer
+teach-lesson (deliver): turn 1 map + experiment + lab command      (each turn ≤ 120 words)
+                        turn 2 read the learner's results together, one or two tweaks
+                        turn 3 two-line takeaway + transfer
         │
         ▼
 session-handoff: STATE.md, NOTES.md, MAP.md status, GLOSSARY.md   → "Progress saved"
@@ -61,10 +61,11 @@ Other entry points: `start-course` (first session), `setup-environment` (get the
 | `LearningProgress/STATE.md` | Current position and next action (short) | the agent |
 | `LearningProgress/LEARNER.md` | Learner profile and teaching language | the agent, the learner |
 | `LearningProgress/GLOSSARY.md` | One plain line per term | the agent |
-| `LearningProgress/<module>/MAP.md` | Module big picture, ranked ideas, lesson table | the agent (`plan-module`); Module 08 ships pre-built |
+| `LearningProgress/<module>/MAP.md` | Module big picture, ranked ideas, lesson table | the agent (`plan-module`), for every module |
 | `LearningProgress/<module>/NOTES.md`, `TODO.md` | Dated history; parked topics | the agent |
-| `LearningProgress/<module>/lessons/<Lxx-name>/` | `LESSON.md`, `lab.py`, and `results/` (ignored by Git) | the agent; the learner's runs |
+| `LearningProgress/<module>/lessons/<Lxx-name>/` | `LESSON.md`, `lab.py`, optional `your_turn.py`, and `results/` (ignored by Git) | the agent; the learner's runs |
 | `LearningProgress/_shared/duckkit/` | Lab helper library | maintainers |
+| `examples/` | Four finished lessons (Modules 12, 13): a preview for people and a format reference for agents; run with `lab example 12/L01`. Not part of a learner's progress | maintainers |
 | `.course/` | This machine's setup (ignored by Git) | `setup.sh`, `tools/doctor.py` |
 | outside this repository | The two MicroDuck checkouts (`rl_repo`, `runtime_repo` in `.course/env.json`), **read-only**; none of their code is stored here | `setup.sh`, or the learner's own clones |
 
@@ -72,8 +73,8 @@ Other entry points: `start-course` (first session), `setup-environment` (get the
 
 - **Short always-loaded instructions, details on demand.** `AGENTS.md` fits on two screens. Procedures live in skills that load only when used. Long rule files were tried first and were forgotten mid-session.
 - **Rules are ranked and merged, never stacked.** Learner corrections go to `FEEDBACK_LOG.md` and are folded into existing rules.
-- **Lesson pages are the main artifact.** Chat turns stay under about 300 words and link to the page. Pictures are PNG or GIF so they render in any agent or editor.
-- **Labs follow one shape:** defaults give a clear result; `key=value` changes one setting; each setting keeps its own results folder; a comparison plot overlays them.
+- **Reading time is the scarcest resource.** A lesson is one 20–40 minute experiment; its card has at most 200 words of prose (checked by `LearningProgress/_shared/lesson_stats.py`), and chat turns at most 120. Derivations and source details are folded or given on `math` / `deeper` / `why` / `source`. Pictures are PNG or GIF so they render in any agent or editor. Before and after examples are in `LearningPlan/WRITING_GUIDE.md`.
+- **Labs show consequences in behavior.** One run compares 2–5 settings: robots side by side (`dk.side_by_side`), a metric table and a plot. When a setting acts through learning, the lab trains briefly (`dk.train`, up to 10 minutes per run without asking) and tests the result (`dk.evaluate`). Design topics have a `your_turn.py` the learner edits first. `key=value` still changes one setting, and each setting keeps its own results folder.
 - **Machine differences are data, not prose.** `.course/env.json` holds the launcher, device and renderer. `duckkit` and the agent read it instead of assuming an operating system.
 - **Upstream code stays upstream.** This repository stores none of MicroDuck's code. Setup makes or reuses checkouts outside the repository and records their paths. `tools/pins.env` names the tested commits, so line numbers and behavior quoted in lessons stay true; `./setup.sh --latest` opts out. Lessons cite upstream files; they do not copy them. Sources and licenses are in `CREDITS.md`.
 
@@ -99,6 +100,6 @@ Only Codex has been used to teach the course so far. If you try another agent, p
 - **A skill:** edit it in `.agents/skills/`, then run `python tools/sync_skills.py` (or `lab py tools/sync_skills.py`).
 - **A rule:** prefer `consolidate-rules`; keep `TEACHING_RULES.md` under about 150 lines and `AGENTS.md`'s core list in agreement with it.
 - **The curriculum:** edit `LearningPlan/LEARNING_PLAN.md`; module folders in `LearningProgress/` are named `NN-topic` and matched by number.
-- **A pre-built lesson:** follow the `teach-lesson` and `build-lab` skills yourself, test the lab on a clean results folder, and keep machine-specific paths out of pages. Commit diagrams and plots only: robot renderings carry the MicroDuck model's CC BY-NC-SA license and belong in the ignored `results/` folders.
-- **Upstream version:** change `tools/pins.env`, run setup, then `lab doctor --full` and the Module 08 labs; update quoted line numbers.
+- **An example lesson:** add it under `examples/<module>/` (not `LearningProgress/`, which ships empty so every learner starts fresh). Follow the `teach-lesson` and `build-lab` skills, test the lab on a clean results folder, record measured timings in `examples/README.md`, and keep machine-specific paths out of pages. Commit diagrams and plots only: robot renderings carry the MicroDuck model's CC BY-NC-SA license and belong in the ignored `results/` folders.
+- **Upstream version:** change `tools/pins.env`, run setup, then `lab doctor --full` and the example labs (`lab example 12/L01` and so on); update quoted line numbers.
 - **Before committing:** `python tools/check_repo.py` checks skill mirrors, links and stray personal paths. CI runs the same check.
