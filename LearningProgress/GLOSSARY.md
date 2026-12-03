@@ -20,12 +20,17 @@ One plain line per term, with the module that introduces it. The list is pre-fil
 - **MuJoCo** (01): the physics engine used here. mjlab runs many MuJoCo copies on the GPU.
 - **odometry** (04): estimating how far the robot moved from its own sensors, for example foot contacts and the IMU. It drifts over time.
 - **PD control** (03): proportional-derivative control. The push toward a target grows with the position error and is damped by velocity.
+- **torque** (03): a twisting push that makes a joint rotate; the actuator turns a policy's target into torque.
 - **physics step** (08): one physics update (5 ms here).
 - **projected gravity** (04): the direction of gravity expressed in the robot's own frame. It tells the policy how tilted the robot is.
 
 ## Reinforcement learning
 
 - **action** (00): what the policy outputs each step. For MicroDuck: 14 joint-target offsets from the default pose, in radians.
+- **feedback controller** (00): a rule that compares a goal with a measurement and uses the error to choose an action.
+- **overshoot** (00): how far a changing system moves past its target.
+- **proportional control** (00): control where the action grows in proportion to the current error.
+- **settling time** (00): the time until a response stays within a chosen distance of its target.
 - **actor** (08.L04): the policy that chooses actions from its input, distinct from the critic used to help train it.
 - **advantage** (07): how much better an action turned out than what was expected in that situation.
 - **critic / value function** (07): a learned prediction of future reward from a situation, used as the reference for the advantage.

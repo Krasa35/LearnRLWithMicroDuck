@@ -4,15 +4,16 @@ Read this first in every session. Keep it short: history belongs in module `NOTE
 
 ## Now
 
-- **Status:** the course has **not started**.
-- **Next action:** use the `start-course` skill: check the environment, record the learner profile in `LEARNER.md`, show the course map, then plan Module 00 with `plan-module`.
+- **Status:** the course is **in progress**; Module 00 Lesson L01 was completed on 2026-12-01.
+- **Next action:** prepare and deliver Module 00 Lesson L02: distinguish fixed action selection from learning and separate training from inference.
+- **Environment:** READY on Linux with NVIDIA GPU `cuda:0` and robot GIF rendering. One warning: `microduck_rl` is at `0daab160d3` instead of tested commit `53b8971b61`; unchanged.
 - **Open learner questions:** none.
 
 ## Modules
 
 | Module | Topic | Status | Notes |
 |---|---|---|---|
-| 00 | The feedback loop: goal, observation, action; controller vs learned policy | not started | |
+| 00 | The feedback loop: goal, observation, action; controller vs learned policy | in progress | L01 finished 2026-12-01; L02 planned |
 | 01 | Robot model and physics: coordinates, joints, mass, contact | not started | |
 | 02 | Frames, forward kinematics, Jacobians | not started | |
 | 03 | Actuators and joint control: PD control, motor limits, delay | not started | |
