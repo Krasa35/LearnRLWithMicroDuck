@@ -63,3 +63,8 @@ One plain line per term, with the module that introduces it. The list is pre-fil
 - **seed** (09 plan): a number used to initialize random draws so a test can be repeated; it does not guarantee identical results across hardware or software changes.
 - **inference** (09.L01): using a learned controller to choose actions without updating its learned values.
 - **input scaling / observation normalization** (09.L01): rescaling readings using saved statistics before passing them to the controller; those statistics must be restored with the learned values for replay.
+# Generalized coordinates
+
+- **Generalized position (`nq`) —** coordinates used to describe a model’s pose; MicroDuck has 21 in the selected scene.
+- **Generalized velocity (`nv`) —** independent velocity coordinates; MicroDuck has 20 because its free joint uses three angular velocities with four quaternion position coordinates.
+- **Actuator count (`nu`) —** number of control channels accepted by the model; MicroDuck has 14.

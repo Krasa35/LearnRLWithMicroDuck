@@ -4,18 +4,18 @@ Read this first in every session. Keep it short: history belongs in module `NOTE
 
 ## Now
 
-- **Status:** the course is **in progress**; Module 00 Lesson L01 was completed on 2026-12-01.
-- **Next action:** prepare and deliver Module 00 Lesson L02: distinguish fixed action selection from learning and separate training from inference.
-- **Environment:** READY on Linux with NVIDIA GPU `cuda:0` and robot GIF rendering. One warning: `microduck_rl` is at `0daab160d3` instead of tested commit `53b8971b61`; unchanged.
+- **Status:** the course is **in progress**; Module 02, Lesson L02 was delivered on 2026-12-08.
+- **Next action:** use `plan-module` to plan Module 03: actuators, PD control, motor limits, and delay.
 - **Open learner questions:** none.
+- **Environment:** READY on Linux with NVIDIA GPU `cuda:0` and robot GIF rendering. One warning: `microduck_rl` is at `0daab160d3` instead of tested commit `53b8971b61`; unchanged.
 
 ## Modules
 
 | Module | Topic | Status | Notes |
 |---|---|---|---|
-| 00 | The feedback loop: goal, observation, action; controller vs learned policy | in progress | L01 finished 2026-12-01; L02 planned |
-| 01 | Robot model and physics: coordinates, joints, mass, contact | not started | |
-| 02 | Frames, forward kinematics, Jacobians | not started | |
+| 00 | The feedback loop: goal, observation, action; controller vs learned policy | finished 2026-12-08 | L01 and L02 finished |
+| 01 | Robot model and physics: coordinates, joints, mass, contact | finished 2026-12-08 | L01 and L02 delivered |
+| 02 | Frames, forward kinematics, Jacobians | finished 2026-12-08 | L01 and L02 delivered |
 | 03 | Actuators and joint control: PD control, motor limits, delay | not started | |
 | 04 | Observations, sensors and state estimation | not started | |
 | 05 | Tabular RL: returns, value, Q-learning | not started | |

@@ -45,3 +45,47 @@ Dated history: append entries, never rewrite. Format in the session-handoff skil
 
 - Asked whether the L02 policy can run in `scripts/duck-sim` and whether motor torques and forces can be viewed.
 - Answer: not directly; L02 produced a `.pt` training checkpoint, while runtime inference expects a compatible exported ONNX policy and observation/action contract. `duck-sim` runs the real runtime daemons with installed policies; standalone `microduck_rl/scripts/infer_policy.py` accepts compatible ONNX files. Standard debug/CSV output shows observations/actions and control, not a force/torque time-series; instrument MuJoCo/BAM state to record actuator torques and contact forces. The L02 policy emitted joint-target offsets, not torques.
+
+## 2026-12-07 — learner question: preview a fixed action
+
+- Asked for a MuJoCo visualization of the `torch.full(..., 0.0)` fixed-action policy without training.
+- Added `questions/2026-12-07-zero-action-preview/preview.py`: a short MuJoCo rollout with a configurable constant joint-target offset and PNG/GIF output; default is zero offset. It disables scheduled external pushes.
+- Verified zero offset, `+0.05` rad, and `-0.05` rad runs without training; generated the default render under the question's `results/offset=0/`.
+
+## 2026-12-07 — learner question: interpret environment log
+
+- Asked what the MuJoCo environment and manager tables mean.
+- Answer focus: one GPU environment, 200 Hz physics and 50 Hz actions; reset/startup randomization config; action vs observations and actor vs critic; stop conditions and weighted rewards; curriculum/metric managers are configuration, not evidence that policy training occurred in the preview.
+
+## 2026-12-07 — learner question: distinguish course helpers and upstream repos
+
+- Asked whether `dk.make_env` is from duckkit and how duckkit, microduck, and microduck_rl differ.
+- Answer: duckkit is a helper library inside LearnRLWithMicroDuck, not a separate vendor repo. It wraps environment creation and lab tasks; microduck_rl (Pollen Robotics) contains RL tasks/training/simulation/export; microduck (Pollen Robotics) contains the robot runtime and `duck-sim`, which connects those runtime daemons to a MuJoCo body.
+
+## 2026-12-08 — L02 delivered, results pending learner wrap-up
+
+- On learner request `teach-lesson continue`, ran `./lab.sh 00/L02` again.
+- Measured this run: fixed baseline 41.2 falls per robot-minute, 0% survived, 0.02 m/s; learned checkpoint 6.2 falls per robot-minute, 81% survived, 0.00 m/s.
+- Inspected training/inference plot and extracted `results/default/compare-frame.png` from the generated comparison GIF for display. Interpretation: brief training improved survival in this evaluation, but neither speed nor duration establishes walking quality.
+- Offered longer training (`minutes=2`) or a changed constant action via `your_turn.py` as the learner's next experiment. Do not mark L02 complete until learner wraps up.
+
+## 2026-12-08 — learner ran L02 with minutes=2
+
+- Learner reported running `lab 00/L02 minutes=2`.
+- Inspected saved metrics: fixed baseline 42.5 falls/min, 0% survived, 0.021 m/s; learned policy 0 falls/min, 100% survived, 0.0001 m/s over the 6-second evaluation.
+- Compared with the one-minute result, extra training improved survival in this evaluation, not walking speed. Extracted `results/minutes=2.0/compare-frame.png` from the GIF to show the run. L02 remains pending learner wrap-up.
+
+## 2026-12-08 — L02 Fixed rule or learned policy?
+
+- Question / key idea: distinguish action selection from training updates; identify how a learned policy differs from a constant action.
+- Delivered: `lessons/L02-fixed-rule-and-learning/LESSON.md`, `lab.py`, `your_turn.py`; ran the lab with 1-minute and 2-minute training settings and inspected training/inference plots and MuJoCo comparisons.
+- Learner did: reported running `minutes=2`; changed the fixed action constant to `0.3` and reported seeing slight robot movement. Asked what `torch.full` does and how to interpret the fixed-versus-learned image.
+- Results: 2-minute evaluation: fixed 42.5 falls/robot-minute, 0% survived, 0.021 m/s; learned 0 falls/robot-minute, 100% survived, 0.0001 m/s. Survival improved; walking was not demonstrated. Learner observed slight movement at the nonzero constant; no metric reported.
+- Result image: `lessons/L02-fixed-rule-and-learning/results/minutes=2.0/compare-frame.png`.
+- Problems / feedback: learner asked several clarifying questions about environment creation, repository roles, action constants, and the GIF comparison; answered with the relevant component distinctions. No correction to teaching recorded.
+
+## 2026-12-08 — learner question: does the fixed 0.3 affect the network?
+
+- Asked: “so what my neural network maintain with this 0.3 that is different from 0.0”
+- Answer: the edited `your_turn.py` fixed baseline is not a neural network. Its constant changes joint-target offsets only; the separately trained checkpoint and its parameters are unchanged.
+- Page fix: clarified this distinction in `lessons/L02-fixed-rule-and-learning/LESSON.md`.

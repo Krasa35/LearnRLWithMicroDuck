@@ -2,12 +2,12 @@
 
 ![Module map](../../figures/map_L02.png)
 
-Training updates a policy's parameters; inference uses the saved parameters to choose actions without updating them.
+The learned policy is a neural network: training adjusts its parameters; inference uses them to choose actions from observations.
 
 ```python
-fixed = fixed_policy(env)       # zero action: hold the default pose
-checkpoint = dk.train(..., minutes=1)
-learned = dk.evaluate(checkpoint)
+fixed = fixed_policy(env)          # constant action; no neural network
+checkpoint = dk.train(..., minutes=1)  # trains a separate neural policy
+learned = dk.evaluate(checkpoint)  # uses observations; no updates
 ```
 
 🔧 **Run:** `lab 00/L02` (about 4 min). **Watch:** `compare.gif`, then the falls and speed table.
@@ -16,7 +16,7 @@ learned = dk.evaluate(checkpoint)
 - `lab 00/L02 minutes=2` → watch whether extra training changes the result.
 - Edit `your_turn.py`: replace the constant with another fixed action → compare behavior, not just the number.
 
-**Takeaway:** A fixed rule chooses actions immediately. Learning changes parameters first, then saves a checkpoint for inference. Neither test is the same as training.
+**Takeaway:** Changing the fixed action from `0.0` to `0.3` changes its joint targets, not neural-network parameters. The learned network separately maps observations to actions.
 
 <details><summary>why the result differs · source</summary>
 

@@ -5,3 +5,4 @@ When the learner corrects the teaching, the agent adds one dated line here: what
 ## Entries
 
 <!-- YYYY-MM-DD  what went wrong  ->  what the learner wants instead -->
+2026-12-08  L02 did not make clear that the edited fixed-action baseline is separate from the learned neural network  ->  label the fixed action and checkpoint as separate policies and state that changing one does not change the other's parameters
